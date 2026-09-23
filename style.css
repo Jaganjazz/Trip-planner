@@ -1,0 +1,517 @@
+/* ==========================================================================
+   TRIVIVA — Design System & Custom CSS (Dark Luxury Travel-Tech)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-base: #090314;
+    --bg-surface: rgba(255, 255, 255, 0.04);
+    --bg-surface-elevated: rgba(255, 255, 255, 0.07);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-accent: rgba(168, 85, 247, 0.35);
+    
+    --primary-gradient: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #6366f1 100%);
+    --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    --accent-glow: rgba(168, 85, 247, 0.25);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-accent: #c084fc;
+    
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-full: 9999px;
+}
+
+/* Global Container & Background Reset */
+.stApp {
+    background: radial-gradient(circle at 50% 0%, #1e0b36 0%, #0c0418 45%, #05010a 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-body) !important;
+    overflow-x: hidden !important;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Hero Section */
+.triviva-hero-container {
+    text-align: center;
+    padding: clamp(24px, 5vw, 48px) 16px clamp(20px, 4vw, 36px);
+    margin: 0 auto 20px;
+    max-width: 860px;
+    position: relative;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    padding: 6px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #e9d5ff;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.hero-title {
+    font-size: clamp(2.8rem, 7vw, 4.5rem) !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 40%, #c084fc 80%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.03em !important;
+    filter: drop-shadow(0 0 25px rgba(192, 132, 252, 0.35));
+}
+
+.title-plane {
+    display: inline-block;
+    animation: gentle-float 4s ease-in-out infinite;
+    -webkit-text-fill-color: initial;
+    filter: none;
+    margin-right: 6px;
+}
+
+@keyframes gentle-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(3deg);
+    }
+}
+
+.hero-tagline {
+    font-size: clamp(1.2rem, 3vw, 1.85rem) !important;
+    color: #d8b4fe !important;
+    font-weight: 600 !important;
+    margin: 10px 0 6px !important;
+    letter-spacing: -0.01em !important;
+}
+
+.hero-motto {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: #94a3b8;
+    font-weight: 500;
+    margin: 0 0 14px;
+}
+
+.hero-description {
+    font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+}
+
+.hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.hero-pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(8px);
+}
+
+/* Glassmorphism Cards */
+.travel-card {
+    background: var(--card-gradient) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: clamp(18px, 3.5vw, 30px) !important;
+    margin-bottom: 24px !important;
+    box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.5), 0 0 30px -10px var(--accent-glow) !important;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.travel-card:hover {
+    border-color: var(--border-accent) !important;
+    box-shadow: 0 16px 42px -6px rgba(0, 0, 0, 0.6), 0 0 35px -8px rgba(168, 85, 247, 0.35) !important;
+}
+
+/* Card Section Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 14px;
+}
+
+.card-header h3 {
+    margin: 0 !important;
+    font-size: 1.35rem !important;
+    color: #f1f5f9 !important;
+}
+
+.header-icon {
+    font-size: 1.4rem;
+}
+
+/* Trip Summary Top Banner */
+.summary-banner {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.18) 0%, rgba(99, 102, 241, 0.12) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(16px);
+}
+
+.summary-destination {
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.summary-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.meta-badge.highlight {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: rgba(192, 132, 252, 0.5);
+    color: #f3e8ff;
+    font-weight: 600;
+}
+
+/* Day Cards */
+.day-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+.day-card:hover {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(192, 132, 252, 0.3);
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.day-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.day-number-badge {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.day-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.day-cost-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+}
+
+/* Itinerary Segments */
+.timeline-segment {
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(168, 85, 247, 0.3);
+}
+
+.segment-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #c084fc;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.segment-content {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.day-food-box {
+    margin-top: 14px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #fde68a;
+}
+
+/* Budget Breakdown Table / Grid */
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.budget-item {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.budget-item-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.budget-item-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: var(--font-heading);
+}
+
+.budget-summary-box {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.budget-summary-box.fits {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.budget-summary-box.over {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Streamlit Input Component Overrides */
+div[data-testid="stTextInput"] input,
+div[data-testid="stNumberInput"] input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--radius-sm) !important;
+    color: #ffffff !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.95rem !important;
+    padding: 10px 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-testid="stTextInput"] input:focus,
+div[data-testid="stNumberInput"] input:focus {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+div[data-baseweb="select"] > div {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--radius-sm) !important;
+    color: #ffffff !important;
+}
+
+/* Primary CTA Button */
+div.stButton > button {
+    width: 100% !important;
+    background: var(--primary-gradient) !important;
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    padding: 14px 28px !important;
+    font-size: 1.08rem !important;
+    font-weight: 700 !important;
+    font-family: var(--font-heading) !important;
+    color: #ffffff !important;
+    letter-spacing: 0.02em !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.5) !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+div.stButton > button:hover {
+    transform: translateY(-2px) scale(1.01) !important;
+    box-shadow: 0 12px 30px -4px rgba(168, 85, 247, 0.65) !important;
+    filter: brightness(1.08) !important;
+}
+
+div.stButton > button:active {
+    transform: translateY(1px) scale(0.99) !important;
+}
+
+/* Download Button Secondary Styling */
+div[data-testid="stDownloadButton"] > button {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #e2e8f0 !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-testid="stDownloadButton"] > button:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+    color: #ffffff !important;
+}
+
+/* Sidebar Customization */
+section[data-testid="stSidebar"] {
+    background: #0d041c !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown h2,
+section[data-testid="stSidebar"] .stMarkdown h3 {
+    color: #d8b4fe !important;
+    font-size: 1.1rem !important;
+}
+
+/* Alerts / Banners */
+div[data-testid="stAlert"] {
+    border-radius: var(--radius-md) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+/* Footer Styling */
+.triviva-footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.triviva-footer a {
+    color: var(--text-accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.triviva-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Hide Streamlit Default Chrome Branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header[data-testid="stHeader"] {background: transparent !important;}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+    .travel-card {
+        padding: 16px !important;
+        border-radius: var(--radius-md) !important;
+    }
+    
+    .day-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .budget-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,26 @@
+# Environment Secrets (CRITICAL: Never commit API credentials)
+.env
+.env.local
+*.env
+
+# Vercel build output
+.vercel/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# OS generated files
+.DS_Store
+Thumbs.db
