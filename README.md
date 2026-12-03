@@ -1,3 +1,6 @@
+
+<img width="1366" height="768" alt="triviva" src="https://github.com/user-attachments/assets/690fd4d8-bf0a-4960-965f-a87f8c159233" />
+
 # ✈️ TRIVIVA — AI Travel Planner
 **From Dream to Itinerary in Seconds**
 
